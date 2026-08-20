@@ -25,6 +25,8 @@ pub struct Package<'a> {
 fn target_arch_fixup(target_arch: Cow<'_, str>) -> Cow<'_, str> {
     if target_arch.starts_with("riscv64") {
         "riscv64".into()
+    } else if target_arch.starts_with("powerpc64") {
+        "powerpc64".into()
     } else {
         target_arch
     }
